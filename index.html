@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Fisiopatología General: Aparato Reproductor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f4f7f6;
+        }
+
+        /* Pantalla de Selección Principal */
+        #main-menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #e0f2f1 0%, #fce4ec 100%);
+            overflow-y: auto; /* Permite scroll si la pantalla es pequeña para 6 tarjetas */
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        p.subtitle {
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            border: 3px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Colores personalizados para cada una de las 6 temáticas */
+        .card-1 { border-color: #f06292; } /* Ciclo Menstrual */
+        .card-2 { border-color: #4db6ac; } /* Fertilidad */
+        .card-3 { border-color: #ba68c8; } /* Anatomía */
+        .card-4 { border-color: #ffb74d; } /* Reproducción y alimentación */
+        .card-5 { border-color: #4fc3f7; } /* Alimentación y estrés */
+        .card-6 { border-color: #e57373; } /* ITS */
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            color: #34495e;
+            line-height: 1.4;
+        }
+
+        /* Contenedor del Visor de las Apps */
+        #app-container {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+        }
+
+        /* Barra de navegación superior para volver atrás */
+        #nav-bar {
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        #nav-bar h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .btn-back {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-back:hover {
+            background-color: #c0392b;
+        }
+
+        /* El iframe que mostrará las webs intactas */
+        iframe {
+            width: 100%;
+            flex-grow: 1;
+            border: none;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA PRINCIPAL DE SELECCIÓN -->
+    <div id="main-menu">
+        <h1>Fisiopatología del Aparato Reproductor</h1>
+        <p class="subtitle">Proyectos Web del Alumnado de Laboratorio Clínico y Biomédico</p>
+        
+        <div class="grid-container">
+            <!-- Tarjeta 1: Ciclo Menstrual -->
+            <div class="card card-1" onclick="loadApp('https://virginiaminana-clem.github.io/Ciclo-Menstrual-Aurora-L-a/', 'Ciclo Menstrual')">
+                <h2>Ciclo Menstrual</h2>
+            </div>
+
+            <!-- Tarjeta 2: Fertilidad y Reproducción -->
+            <div class="card card-2" onclick="loadApp('https://virginiaminana-clem.github.io/Fertilidad-y-reproduccion/', 'Fertilidad y Reproducción')">
+                <h2>Fertilidad y Reproducción</h2>
+            </div>
+
+            <!-- Tarjeta 3: Anatomía del Aparato Reproductor -->
+            <div class="card card-3" onclick="loadApp('https://virginiaminana-clem.github.io/Anatom-a-aparato-reproductor/', 'Anatomía del Aparato Reproductor')">
+                <h2>Anatomía del Aparato Reproductor</h2>
+            </div>
+
+            <!-- Tarjeta 4: Reproducción y Alimentación -->
+            <div class="card card-4" onclick="loadApp('https://virginiaminana-clem.github.io/Reproducci-n-y-alimentaci-n/', 'Reproducción y Alimentación')">
+                <h2>Reproducción y Alimentación</h2>
+            </div>
+
+            <!-- Tarjeta 5: Alimentación y Estrés -->
+            <div class="card card-5" onclick="loadApp('https://virginiaminana-clem.github.io/Alimentacion-y-estres/', 'Alimentación y Estrés')">
+                <h2>Alimentación y Estrés</h2>
+            </div>
+
+            <!-- Tarjeta 6: ITS -->
+            <div class="card card-6" onclick="loadApp('https://virginiaminana-clem.github.io/ITS/', 'ITS (Infecciones de Transmisión Sexual)')">
+                <h2>ITS</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR VISOR (OCULTO AL INICIO) -->
+    <div id="app-container">
+        <div id="nav-bar">
+            <button class="btn-back" onclick="unloadApp()">← Volver al Menú</button>
+            <h3 id="current-title">Aplicación</h3>
+            <div style="width: 110px;"></div> <!-- Espaciador para mantener el título centrado -->
+        </div>
+        <iframe id="web-viewer" src="" title="Contenido de la lección"></iframe>
+    </div>
+
+    <script>
+        const mainMenu = document.getElementById('main-menu');
+        const appContainer = document.getElementById('app-container');
+        const webViewer = document.getElementById('web-viewer');
+        const currentTitle = document.getElementById('current-title');
+
+        // Función para abrir la aplicación seleccionada
+        function loadApp(url, title) {
+            currentTitle.textContent = title;
+            webViewer.src = url;
+            mainMenu.style.display = 'none';
+            appContainer.style.display = 'flex';
+        }
+
+        // Función para cerrar la aplicación y regresar al menú
+        function unloadApp() {
+            webViewer.src = ''; // Limpia el iframe para ahorrar memoria y detener audios/videos si los hubiera
+            appContainer.style.display = 'none';
+            mainMenu.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
